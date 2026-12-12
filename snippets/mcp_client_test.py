@@ -2,8 +2,9 @@ import asyncio
 from pathlib import Path
 from fastmcp import Client
 
-SERVER_FILE = "mcp_servers/weatherServer.py"
-
+# SERVER_FILE = "mcp_servers/weatherServer.py"
+SERVER_FILE = "mcp_servers/knowledgeBase/knowledgeBaseServer.py"
+SAMPLE_INPUTS = {"search_knowledge_base":{"query": "What is the company policy on remote work?"}}
 def result_to_text(result):
     parts=[]
     for item in result.content:
@@ -21,7 +22,7 @@ async def main():
             print("Tool Description: ",tool.description)
             print("Inputs   : ",tool.input_schema)
             
-            result = await client.call_tool(tool.name, {"city":"Kalol"})
+            result = await client.call_tool(tool.name, SAMPLE_INPUTS.get(tool.name, {}))
             print("Result: ",result_to_text(result))
             print()
 

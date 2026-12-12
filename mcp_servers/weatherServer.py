@@ -5,7 +5,6 @@ import requests
 weatherServer = FastMCP("Weather Server")
 
 @weatherServer.tool()
-
 def get_city_weather(city):
     """ Returns the current weather for a given city."""
     url=f"https://wttr.in/{city}?format=3"

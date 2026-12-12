@@ -17,9 +17,9 @@ def get_city_weather(city):
 def get_current_city():
     return "Vijayawada"
 
-def search_knowledgebase(query):
+def search_knowledge_base(query):
     results=search(query)
-    log(f"search_knowledgebase({query})")
+    log(f"search_knowledge_base({query})")
     for  r in results:
         log(f"  ->{r['source']}: {r['text']} #{r['chunk_id']}")
     blocks=[]
@@ -78,7 +78,7 @@ TOOLS = [
     {
         "type": "function",
         "function": {
-            "name": "search_knowledgebase",
+            "name": "search_knowledge_base",
             "description": "Searches the NIMBUS DYNAMICS PVT. LTD. company knowledge base: leave, medical, HR, rc, tech, travel expense, and other company policies. Returns the most relevant passages to the query with their source. Use it for any question related to company policies, procedures, and guidelines.",
             "parameters": {
                 "type": "object",
@@ -98,7 +98,7 @@ FUNCTION_NAME_TO_FUNCTION_MAP={
     "get_current_time":get_current_time,
     "get_current_city":get_current_city,
     "get_city_weather":get_city_weather,
-    "search_knowledgebase":search_knowledgebase
+    "search_knowledge_base":search_knowledge_base
 }
 
 def run_tool(tool_call):
